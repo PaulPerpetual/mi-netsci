@@ -1,0 +1,5 @@
+numpy
+scipy
+scikit-learn
+networkx>=3.2
+matplotlib

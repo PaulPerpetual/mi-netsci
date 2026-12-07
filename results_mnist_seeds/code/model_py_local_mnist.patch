@@ -1,0 +1,16 @@
+--- /mnt/project-files/mi-netsci/src/model.py	2026-12-07 13:39:18.532307000 +0000
++++ src/model.py	2026-12-07 13:41:54.582544815 +0000
+@@ -23,6 +23,13 @@
+         X, y, side = d.data / 16.0, d.target, 8
+         return (*train_test_split(X, y, test_size=0.3, random_state=seed, stratify=y), side)
+     if name == "mnist":
++        import os
++        npz = os.environ.get("MNIST_NPZ")
++        if npz:  # local copy (Keras mirror, same 60k/10k split as OpenML mnist_784)
++            d = np.load(npz, allow_pickle=False)
++            X = np.vstack([d["x_train"].reshape(-1, 784), d["x_test"].reshape(-1, 784)]).astype(float)
++            y = np.concatenate([d["y_train"], d["y_test"]]).astype(int)
++            return X[:60000] / 255.0, X[60000:] / 255.0, y[:60000], y[60000:], 28
+         from sklearn.datasets import fetch_openml
+         X, y = fetch_openml("mnist_784", version=1, return_X_y=True, as_frame=False)
+         X, y = X / 255.0, y.astype(int)

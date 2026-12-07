@@ -1,0 +1,102 @@
+{
+ "clean": {
+  "clean_acc": 0.9815,
+  "attack_success": 0.001560410164957646
+ },
+ "backdoored": {
+  "clean_acc": 0.9795,
+  "attack_success": 0.9992197949175212
+ },
+ "backdoored_cleaninput": {
+  "nodes": 255,
+  "edges": 4249,
+  "n_communities": 6,
+  "Q": 0.48941507653126176
+ },
+ "backdoored_mixedinput": {
+  "nodes": 255,
+  "edges": 4883,
+  "n_communities": 5,
+  "Q": 0.469045589407717
+ },
+ "clean_cleaninput": {
+  "nodes": 255,
+  "edges": 4204,
+  "n_communities": 6,
+  "Q": 0.4729383232846023
+ },
+ "neurons_silent_on_clean_but_active_with_trigger": 0,
+ "top10_trigger_neurons_by_community(overlap,size,id)": [
+  [
+   10,
+   83,
+   0
+  ],
+  [
+   0,
+   82,
+   3
+  ],
+  [
+   0,
+   46,
+   4
+  ]
+ ],
+ "ablate_top_trigger_neurons": [
+  {
+   "k": 0,
+   "clean_acc": 0.9795,
+   "attack_success": 0.9992197949175212
+  },
+  {
+   "k": 1,
+   "clean_acc": 0.9789,
+   "attack_success": 0.9983281319661168
+  },
+  {
+   "k": 2,
+   "clean_acc": 0.9789,
+   "attack_success": 0.9977708426214891
+  },
+  {
+   "k": 3,
+   "clean_acc": 0.9784,
+   "attack_success": 0.9954302273740526
+  },
+  {
+   "k": 5,
+   "clean_acc": 0.9782,
+   "attack_success": 0.9921979491752118
+  },
+  {
+   "k": 8,
+   "clean_acc": 0.9778,
+   "attack_success": 0.975925100312082
+  },
+  {
+   "k": 10,
+   "clean_acc": 0.9736,
+   "attack_success": 0.9295586268390549
+  },
+  {
+   "k": 15,
+   "clean_acc": 0.9528,
+   "attack_success": 0.782434239857334
+  },
+  {
+   "k": 20,
+   "clean_acc": 0.9061,
+   "attack_success": 0.548372715113687
+  }
+ ],
+ "ablate_trigger_community": {
+  "size": 83,
+  "clean_acc": 0.8084,
+  "attack_success": 0.0
+ },
+ "ablate_random_same_size": {
+  "clean_acc": 0.8777900000000001,
+  "attack_success": 0.9688642443156488
+ }
+}
