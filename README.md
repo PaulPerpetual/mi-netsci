@@ -49,6 +49,9 @@ These are a first run on the small offline dataset; MNIST and multiple seeds are
 - **H3:** so far *not* supported: centrality-based ablation (strength, betweenness, PageRank) is about as harmful as random ablation.
 - **Backdoor:** poisoning 10% of training images gives 95% attack success with almost unchanged clean accuracy (96.5% vs 97.0%). Ranking neurons by how much more they fire with the trigger, ablating the top 8 drops attack success to 11% (clean accuracy 90%), top 10 → 2% (84%). The community of the mixed-input graph containing 8 of the top-10 trigger neurons (26 neurons): ablating it → 0% attack success (clean 75%); random 26 neurons → 80% attack success (clean 80%). Note: finding these neurons used knowledge of the trigger; the auditor test without the trigger is still open. The backdoor neurons are mostly *not* silent on clean data (only 1 is).
 
+## Review notes
+- [docs/review-2026-12-07.md](docs/review-2026-12-07.md): detailed answers on null model, ablation, centrality control and backdoor (MNIST, 10 seeds).
+
 ## Open questions / next steps
 - MNIST (28x28) and 5+ seeds with error bars; larger hidden layers
 - Better null models (weighted rewiring, shuffled-label training)
