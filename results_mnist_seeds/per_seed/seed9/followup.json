@@ -1,0 +1,242 @@
+{
+ "seed": 9,
+ "nulls": {
+  "trained": {
+   "Q": 0.46064840847982863,
+   "Q_degree_preserving": 0.15083195224349727,
+   "Q_permutation": 0.16363043240373695,
+   "rmt": {
+    "n_eig_above_MP": 29,
+    "lambda_max": 27.83077959979453,
+    "MP_edge": 1.3441475490101846,
+    "share_var_global_mode": 0.1095699984243879,
+    "share_var_structured_modes": 0.6902810708472741,
+    "louvain_density10": {
+     "Q_rmt": 2.366911716846267,
+     "Q_rmt_random_partition_mean": 0.3432753554397741,
+     "Q_rmt_random_partition_max": 0.42479114441130966
+    }
+   }
+  },
+  "untrained": {
+   "Q": 0.34362239170331127,
+   "Q_degree_preserving": 0.1359245373624327,
+   "Q_permutation": 0.16224463322400037,
+   "rmt": {
+    "n_eig_above_MP": 41,
+    "lambda_max": 18.85958957414975,
+    "MP_edge": 1.3456,
+    "share_var_global_mode": 0.07367027177402247,
+    "share_var_structured_modes": 0.5903866257713187,
+    "louvain_density10": {
+     "Q_rmt": 0.8721427180295008,
+     "Q_rmt_random_partition_mean": 0.27692374437072703,
+     "Q_rmt_random_partition_max": 0.35550458692676895
+    }
+   }
+  }
+ },
+ "module_ablation": {
+  "base_acc": 0.98,
+  "modules": [
+   {
+    "size": 76,
+    "zero": {
+     "overall_drop": 0.35109999999999997,
+     "max_digit_drop": 0.9920704845814978,
+     "rand_overall_mean": 0.09023399999999997,
+     "rand_overall_p95": 0.162205,
+     "rand_maxdigit_mean": 0.30662367675603514,
+     "rand_maxdigit_p95": 0.7159475634327084
+    },
+    "mean": {
+     "overall_drop": 0.17489999999999994,
+     "max_digit_drop": 0.5876651982378855,
+     "rand_overall_mean": 0.12475,
+     "rand_overall_p95": 0.18630000000000002,
+     "rand_maxdigit_mean": 0.39888443068510326,
+     "rand_maxdigit_p95": 0.6901762114537444
+    }
+   },
+   {
+    "size": 48,
+    "zero": {
+     "overall_drop": 0.20689999999999997,
+     "max_digit_drop": 0.9018789144050104,
+     "rand_overall_mean": 0.03736999999999997,
+     "rand_overall_p95": 0.07250499999999989,
+     "rand_maxdigit_mean": 0.1371966298897062,
+     "rand_maxdigit_p95": 0.26799012175098913
+    },
+    "mean": {
+     "overall_drop": 0.028000000000000025,
+     "max_digit_drop": 0.09603340292275575,
+     "rand_overall_mean": 0.03906999999999998,
+     "rand_overall_p95": 0.06828499999999997,
+     "rand_maxdigit_mean": 0.13209653716648428,
+     "rand_maxdigit_p95": 0.3055535350596449
+    }
+   },
+   {
+    "size": 47,
+    "zero": {
+     "overall_drop": 0.12859999999999994,
+     "max_digit_drop": 0.9744897959183674,
+     "rand_overall_mean": 0.03711199999999998,
+     "rand_overall_p95": 0.07685999999999998,
+     "rand_maxdigit_mean": 0.14609145405588797,
+     "rand_maxdigit_p95": 0.30415760136653774
+    },
+    "mean": {
+     "overall_drop": 0.07399999999999995,
+     "max_digit_drop": 0.5061224489795919,
+     "rand_overall_mean": 0.035261999999999974,
+     "rand_overall_p95": 0.06817,
+     "rand_maxdigit_mean": 0.12276727479831669,
+     "rand_maxdigit_p95": 0.2637016966184268
+    }
+   },
+   {
+    "size": 45,
+    "zero": {
+     "overall_drop": 0.2599,
+     "max_digit_drop": 0.910386965376782,
+     "rand_overall_mean": 0.03379399999999998,
+     "rand_overall_p95": 0.06287999999999996,
+     "rand_maxdigit_mean": 0.13244142207598653,
+     "rand_maxdigit_p95": 0.3067903636830563
+    },
+    "mean": {
+     "overall_drop": 0.056400000000000006,
+     "max_digit_drop": 0.1867704280155642,
+     "rand_overall_mean": 0.03241599999999998,
+     "rand_overall_p95": 0.051064999999999985,
+     "rand_maxdigit_mean": 0.12037341232750735,
+     "rand_maxdigit_p95": 0.24462070574302186
+    }
+   },
+   {
+    "size": 33,
+    "zero": {
+     "overall_drop": 0.19909999999999994,
+     "max_digit_drop": 0.7937219730941704,
+     "rand_overall_mean": 0.020769999999999983,
+     "rand_overall_p95": 0.03902499999999999,
+     "rand_maxdigit_mean": 0.08094934516762597,
+     "rand_maxdigit_p95": 0.1666264556227162
+    },
+    "mean": {
+     "overall_drop": 0.055499999999999994,
+     "max_digit_drop": 0.20668058455114824,
+     "rand_overall_mean": 0.019589999999999975,
+     "rand_overall_p95": 0.03550999999999997,
+     "rand_maxdigit_mean": 0.06740257429629773,
+     "rand_maxdigit_p95": 0.13923469387755089
+    }
+   }
+  ]
+ },
+ "centrality_control": {
+  "fractions": [
+   0.05,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "drops": {
+   "coact_strength": [
+    0.0011999999999999789,
+    0.0040000000000000036,
+    0.022299999999999986,
+    0.13690000000000002
+   ],
+   "mean_activation": [
+    0.0040000000000000036,
+    0.017000000000000015,
+    0.043300000000000005,
+    0.1775
+   ],
+   "weight_strength": [
+    0.05709999999999993,
+    0.1411,
+    0.3698,
+    0.7136
+   ],
+   "random": [
+    0.00640999999999996,
+    0.011449999999999993,
+    0.041559999999999965,
+    0.08148
+   ]
+  },
+  "drops_mean_ablation": {
+   "coact_strength": [
+    0.0045999999999999375,
+    0.013800000000000034,
+    0.09160000000000001,
+    0.33419999999999994
+   ],
+   "mean_activation": [
+    0.006099999999999994,
+    0.017199999999999993,
+    0.07419999999999993,
+    0.45319999999999994
+   ],
+   "weight_strength": [
+    0.032299999999999995,
+    0.06330000000000002,
+    0.19199999999999995,
+    0.5784
+   ],
+   "random": [
+    0.005809999999999982,
+    0.013929999999999975,
+    0.03767999999999998,
+    0.10232
+   ]
+  },
+  "spearman_strength_vs_meanact": 0.7100308480984937,
+  "spearman_strength_vs_weightstrength": -0.40362744290627095
+ },
+ "backdoor_cleangraph": {
+  "asr_before": 1.0,
+  "clean_before": 0.9775,
+  "modules": [
+   {
+    "size": 62,
+    "asr": 0.9695720017833259,
+    "clean": 0.6066,
+    "rand_asr": 0.9987405260811413,
+    "rand_clean": 0.91346
+   },
+   {
+    "size": 53,
+    "asr": 0.9858448506464557,
+    "clean": 0.676,
+    "rand_asr": 0.9994427106553723,
+    "rand_clean": 0.9328199999999999
+   },
+   {
+    "size": 48,
+    "asr": 0.9994427106553723,
+    "clean": 0.7994,
+    "rand_asr": 0.9995430227374053,
+    "rand_clean": 0.92721
+   },
+   {
+    "size": 47,
+    "asr": 1.0,
+    "clean": 0.803,
+    "rand_asr": 0.9998216674097191,
+    "rand_clean": 0.94574
+   },
+   {
+    "size": 40,
+    "asr": 0.9988854213107445,
+    "clean": 0.8604,
+    "rand_asr": 0.9998216674097191,
+    "rand_clean": 0.9439299999999999
+   }
+  ]
+ }
+}
