@@ -1,0 +1,14 @@
+# Data (downloaded at runtime)
+data/
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
