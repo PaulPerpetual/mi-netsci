@@ -1,0 +1,149 @@
+{
+ "seed": 9,
+ "density": 0.1,
+ "trained": {
+  "agreement": {
+   "r_vs_rho": 0.9670080204973202,
+   "edge_jaccard": 0.7090425531914893,
+   "partition_nmi": 0.5932303802335127,
+   "share_exact_zero": 0.4332503937007874
+  },
+  "pearson": {
+   "Q": 0.4605212213183506,
+   "Q_null": 0.15241325772623257,
+   "clustering": 0.4606810896517529,
+   "n_communities": 7,
+   "NMI": 0.4334751334990503,
+   "NMI_chance": 0.04856847128205149,
+   "NMI_chance_p95": 0.06342239271353214,
+   "rho_strength_meanact": 0.673729543528534,
+   "modules": [
+    {
+     "size": 64,
+     "overall_drop": 0.0686,
+     "max_digit_drop": 0.2937743190661478,
+     "rand_overall_mean": 0.06259999999999995,
+     "rand_overall_p95": 0.10102999999999993,
+     "rand_maxdigit_mean": 0.20320500329193933,
+     "rand_maxdigit_p95": 0.3817166193997167
+    },
+    {
+     "size": 63,
+     "overall_drop": 0.13,
+     "max_digit_drop": 0.6775330396475772,
+     "rand_overall_mean": 0.06589599999999994,
+     "rand_overall_p95": 0.11576999999999993,
+     "rand_maxdigit_mean": 0.2248961559312062,
+     "rand_maxdigit_p95": 0.47008810572687215
+    },
+    {
+     "size": 52,
+     "overall_drop": 0.058599999999999985,
+     "max_digit_drop": 0.37755102040816324,
+     "rand_overall_mean": 0.04311199999999995,
+     "rand_overall_p95": 0.07662999999999996,
+     "rand_maxdigit_mean": 0.17491038006440998,
+     "rand_maxdigit_p95": 0.4390308370044053
+    },
+    {
+     "size": 40,
+     "overall_drop": 0.06729999999999992,
+     "max_digit_drop": 0.31101321585903086,
+     "rand_overall_mean": 0.022399999999999944,
+     "rand_overall_p95": 0.04256999999999992,
+     "rand_maxdigit_mean": 0.08033231660122327,
+     "rand_maxdigit_p95": 0.20169672665494554
+    },
+    {
+     "size": 33,
+     "overall_drop": 0.0413,
+     "max_digit_drop": 0.1951983298538622,
+     "rand_overall_mean": 0.01479599999999995,
+     "rand_overall_p95": 0.024759999999999945,
+     "rand_maxdigit_mean": 0.05273474366159776,
+     "rand_maxdigit_p95": 0.1085260016622067
+    }
+   ],
+   "top20_strength_drop": 0.06599999999999995,
+   "top20_random_drop": 0.04185999999999995
+  },
+  "spearman": {
+   "Q": 0.43572631182707894,
+   "Q_null": 0.15202351092942626,
+   "clustering": 0.43358123523515796,
+   "n_communities": 7,
+   "NMI": 0.31975909386943063,
+   "NMI_chance": 0.04613968369939005,
+   "NMI_chance_p95": 0.06382472918029244,
+   "rho_strength_meanact": 0.6686766993773242,
+   "modules": [
+    {
+     "size": 67,
+     "overall_drop": 0.08779999999999999,
+     "max_digit_drop": 0.3857142857142857,
+     "rand_overall_mean": 0.07089799999999995,
+     "rand_overall_p95": 0.12560999999999994,
+     "rand_maxdigit_mean": 0.26656882765042356,
+     "rand_maxdigit_p95": 0.6329955947136563
+    },
+    {
+     "size": 67,
+     "overall_drop": 0.11349999999999993,
+     "max_digit_drop": 0.5127753303964758,
+     "rand_overall_mean": 0.07130199999999995,
+     "rand_overall_p95": 0.11474999999999998,
+     "rand_maxdigit_mean": 0.2318603356558588,
+     "rand_maxdigit_p95": 0.4458590308370043
+    },
+    {
+     "size": 60,
+     "overall_drop": 0.13119999999999998,
+     "max_digit_drop": 0.35066079295154184,
+     "rand_overall_mean": 0.05915599999999995,
+     "rand_overall_p95": 0.10230499999999988,
+     "rand_maxdigit_mean": 0.22030990719279298,
+     "rand_maxdigit_p95": 0.43086160595219486
+    },
+    {
+     "size": 57,
+     "overall_drop": 0.04269999999999996,
+     "max_digit_drop": 0.1566147859922179,
+     "rand_overall_mean": 0.05449199999999995,
+     "rand_overall_p95": 0.09793999999999993,
+     "rand_maxdigit_mean": 0.18548040308454464,
+     "rand_maxdigit_p95": 0.466784140969163
+    }
+   ],
+   "top20_strength_drop": 0.05059999999999998,
+   "top20_random_drop": 0.039699999999999944
+  }
+ },
+ "untrained": {
+  "agreement": {
+   "r_vs_rho": 0.9749280088409064,
+   "edge_jaccard": 0.7638476087543907,
+   "partition_nmi": 0.6478639757410024,
+   "share_exact_zero": 0.51346328125
+  },
+  "pearson": {
+   "Q": 0.34362239170331127,
+   "Q_null": 0.1359245373624327,
+   "clustering": 0.3792264919411871,
+   "n_communities": 20,
+   "NMI": 0.27496967088552443,
+   "NMI_chance": 0.10170584405042414,
+   "NMI_chance_p95": 0.11609381098117755,
+   "rho_strength_meanact": 0.784899248244446
+  },
+  "spearman": {
+   "Q": 0.34727253340061515,
+   "Q_null": 0.13667441796724816,
+   "clustering": 0.38298098678173675,
+   "n_communities": 19,
+   "NMI": 0.28441026266560127,
+   "NMI_chance": 0.09760891469463054,
+   "NMI_chance_p95": 0.11229364860764805,
+   "rho_strength_meanact": 0.7949661684857457
+  }
+ }
+}

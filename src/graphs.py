@@ -5,14 +5,22 @@ import numpy as np
 from sklearn.metrics import normalized_mutual_info_score
 
 
-def coactivation_graph(acts, tau=0.3, density=None):
+def coactivation_graph(acts, tau=0.3, density=None, method="pearson"):
     """Nodes = hidden neurons (global index), undirected edge if the
-    Pearson correlation of two neurons' activations over all inputs is
-    > tau; edge weight = correlation. Dead neurons (never active) are
-    dropped. Only positive correlations are kept so modularity is defined.
+    correlation of two neurons' activations over all inputs is > tau;
+    edge weight = correlation. Dead neurons (never active) are dropped.
+    Only positive correlations are kept so modularity is defined.
+    method: "pearson" (default) or "spearman" (Pearson on ranks; ties,
+    e.g. the many exact ReLU zeros, get their average rank).
     """
     alive = np.where(acts.std(0) > 1e-8)[0]
-    C = np.corrcoef(acts[:, alive].T)
+    A = acts[:, alive]
+    if method == "spearman":
+        from scipy.stats import rankdata
+        A = rankdata(A, axis=0)
+    elif method != "pearson":
+        raise ValueError(method)
+    C = np.corrcoef(A.T)
     np.fill_diagonal(C, 0)
     if density is not None:
         tri = C[np.triu_indices(len(C), 1)]
