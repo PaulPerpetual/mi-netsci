@@ -13,18 +13,20 @@
 
 | | trained | untrained | Erdős–Rényi | same degrees (configuration) | geometric (random points, d = d_eff) | Barabási–Albert |
 |---|---|---|---|---|---|---|
-| CV of degree | 0.46 ± 0.02 | 0.67 ± 0.07 | 0.19 | = data | 0.21 | 0.62 |
-| k_max / ⟨k⟩ | **2.03 ± 0.08** | 2.80 ± 0.30 | 1.55 | = data | 1.62 | **3.98** |
+| CV of degree | 0.46 ± 0.02 | 0.67 ± 0.07 | 0.19 | = data | 0.19 | 0.62 |
+| k_max / ⟨k⟩ | **2.03 ± 0.08** | 2.80 ± 0.30 | 1.55 | = data | 1.56 | **3.98** |
 | ⟨k²⟩/⟨k⟩² | 1.21 ± 0.02 | 1.46 ± 0.10 | | | | |
-| clustering C | **0.47 ± 0.01** | 0.38 ± 0.02 | 0.10 | 0.14 | 0.28 | 0.18 |
-| mean path length L | 2.39 ± 0.02 | 2.27 ± 0.04 | 1.97 | 2.04 | 2.15 | 2.00 |
+| clustering C | **0.47 ± 0.01** | 0.38 ± 0.02 | 0.10 | 0.14 | 0.26 | 0.18 |
+| mean path length L | 2.39 ± 0.02 | 2.27 ± 0.04 | 1.97 | 2.04 | 2.12 | 2.00 |
 | degree assortativity r | **+0.17 ± 0.04** | +0.27 ± 0.06 | 0.00 | −0.02 | +0.16 | −0.04 |
-| modularity Q (Louvain, unweighted) | 0.47 ± 0.02 | 0.33 ± 0.03 | 0.16 | 0.15 | 0.31 | 0.15 |
+| modularity Q (Louvain, unweighted) | 0.47 ± 0.02 | 0.33 ± 0.03 | 0.16 | 0.15 | 0.28 | 0.15 |
 | small-world σ = (C/C_ER)/(L/L_ER) | 3.9 ± 0.1 | 3.3 ± 0.1 | | | | |
 | slope of log C(k) vs log k | −0.12 ± 0.02 | −0.05 ± 0.08 | | | | |
 | effective dimension d_eff (participation ratio) | 17.9 ± 1.0 | 46.7 ± 2.6 | | | | |
 
 The null columns give the trained network's nulls (SD across seeds ≤ 0.03 everywhere). The untrained network's nulls are similar.
+The geometric null draws as many random samples as the data has test images (10,000), so its correlations carry the same sampling
+noise as the data's (fixed 11 Dec 2026; before, it used 200 samples, which put its C and Q about 0.02–0.03 too high).
 ⟨k⟩ = 25.3 in every graph (density 10 %, N ≈ 256).
 
 ## Power-law test (Clauset, Shalizi & Newman 2009; tail of at least 50 nodes as in Broido & Clauset 2019)
@@ -60,8 +62,8 @@ hidden-variable effect (L4, L6), not a growth effect, so the growth models of L6
 - *Geometric by construction:* an edge means that the correlation, i.e. the cosine similarity of two neurons' centred activation
   vectors, exceeds a threshold. That is a (soft) random geometric graph in activation space, and the triangle inequality of that
   space produces the clustering and the transitivity noted by Zalesky et al. (2012). Random points in the same effective dimension,
-  thresholded the same way, reproduce the positive assortativity (+0.16) and part of the clustering (0.28 of 0.47) and modularity
-  (0.31 of 0.47). The rest is structure beyond isotropic geometry: neurons form *clusters* in activation space (the communities), and
+  thresholded the same way, reproduce the positive assortativity (+0.16) and part of the clustering (0.26 of 0.47) and modularity
+  (0.28 of 0.47). The rest is structure beyond isotropic geometry: neurons form *clusters* in activation space (the communities), and
   differ in activity (the broader degrees). A model with both ingredients, a hidden degree (fitness) plus a similarity space, is the
   S¹ model of Serrano, Krioukov & Boguñá (2008).
 
@@ -71,12 +73,12 @@ alone raises modularity. Paired by seed:
 
 | trained − untrained | data | geometric null |
 |---|---|---|
-| ΔQ | +0.14 ± 0.04 (10/10 seeds > 0) | +0.05 ± 0.01 |
-| ΔC | +0.09 ± 0.03 | +0.06 ± 0.00 |
+| ΔQ | +0.14 ± 0.04 (10/10 seeds > 0) | +0.06 ± 0.00 |
+| ΔC | +0.09 ± 0.03 | +0.07 ± 0.01 |
 
-The dimension effect accounts for **36 ± 7 %** of the rise in Q. The data's rise exceeds the geometric null's in **10/10 seeds**.
+The dimension effect accounts for **43 ± 11 %** of the rise in Q. The data's rise exceeds the geometric null's in **10/10 seeds**.
 H1 therefore survives this null, with a sharper wording: training compresses the representation, which raises modularity by about
-0.05, and it also groups the neurons into clusters, which adds about another 0.09.
+0.06, and it also groups the neurons into clusters, which adds about another 0.08.
 
 ## Report-ready paragraph (draft)
 > The co-activation graph is not scale-free (10 seeds). Its largest degree is 2.0 ± 0.1 times the mean (4.0 in a Barabási–Albert graph
@@ -86,8 +88,8 @@ H1 therefore survives this null, with a sharper wording: training compresses the
 > dense, assortative (r = 0.17 ± 0.04) and highly clustered small-world network: C = 0.47 ± 0.01 against 0.10 for Erdős–Rényi and 0.14
 > for a degree-preserving null, at a similar path length (σ = 3.9 ± 0.1). This follows from its construction: thresholding correlations
 > links neurons whose activation vectors are close, so the graph is a geometric (similarity) graph. A random geometric graph of the same
-> effective dimension reproduces its assortativity and about 60 % of its clustering and modularity. Because training lowers the
-> effective dimension (47 → 18), we use this geometric graph as an additional null for H1: it accounts for 36 ± 7 % of the rise in Q,
+> effective dimension reproduces its assortativity and 55–60 % of its clustering and modularity. Because training lowers the
+> effective dimension (47 → 18), we use this geometric graph as an additional null for H1: it accounts for 43 ± 11 % of the rise in Q,
 > and the observed rise exceeds it in every seed.
 
 ## References for this section

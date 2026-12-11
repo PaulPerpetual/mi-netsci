@@ -25,7 +25,7 @@ summary = {"seeds": seeds}
 for net in ["trained", "untrained"]:
     S = {m: ms([r[net][m] for r in runs]) for m in M}
     S["kappa_over_mean_k"] = ms([r[net]["kappa"] / r[net]["mean_k"] for r in runs])
-    pl = [r[net]["power_law"] for r in runs]
+    pl = [r[net]["power_law"] for r in runs if r[net]["power_law"] is not None]   # None: tail too small to test
     S["power_law"] = dict(
         alpha=ms([p["alpha"] for p in pl]), n_tail=ms([p["n_tail"] for p in pl]),
         k_min=ms([p["k_min"] for p in pl]),

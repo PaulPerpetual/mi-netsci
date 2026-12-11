@@ -74,16 +74,21 @@ def pl_sample(n, alpha, kmin, r):
 
 
 def pl_pvalue(k, kmin, alpha, D, n_boot, r):
-    """Semi-parametric bootstrap: share of synthetic data sets that fit worse than the data."""
+    """Semi-parametric bootstrap: share of synthetic data sets that fit worse than the data.
+    Synthetic sets with too few tail nodes to fit (pl_best returns None) are skipped, not counted as fitting
+    better. Returns (p-value or None if no set could be fitted, number of fitted sets)."""
     body, n, n_tail = k[k < kmin], len(k), int((k >= kmin).sum())
-    worse = 0
+    worse = valid = 0
     for _ in range(n_boot):
         m = r.binomial(n, n_tail / n)
         syn = np.concatenate([pl_sample(m, alpha, kmin, r),
                               r.choice(body, n - m) if len(body) else np.array([], int)])
         b = pl_best(syn)
-        worse += b is not None and b[2] >= D
-    return worse / n_boot
+        if b is None:
+            continue
+        valid += 1
+        worse += b[2] >= D
+    return (worse / valid if valid else None), valid
 
 
 def vuong(ll_pl, ll_alt):
@@ -140,14 +145,16 @@ def summary(G):
                 Q=communities(G, a.seed, weight=None)[1])
 
 
-def geometric_graph(n, d, density, r):
+def geometric_graph(n, d, density, r, n_samples):
     """Random geometric graph: n random Gaussian points in d dimensions, linked when their
-    correlation is in the top `density` share, exactly as coactivation_graph thresholds."""
-    acts = r.standard_normal((max(4 * d, 200), d)) @ r.standard_normal((d, n))
+    correlation is in the top `density` share, exactly as coactivation_graph thresholds.
+    The correlations are estimated from n_samples samples, as many as the real graph uses (the test set),
+    so the null has the same sampling noise as the data and not more."""
+    acts = r.standard_normal((n_samples, d)) @ r.standard_normal((d, n))
     return coactivation_graph(acts, density=density)
 
 
-def nulls(G, d_eff, r):
+def nulls(G, d_eff, r, n_samples):
     out = {"ER": [], "configuration": [], "geometric": [], "BA": []}
     n, m = G.number_of_nodes(), G.number_of_edges()
     for _ in range(a.n_null):
@@ -156,7 +163,7 @@ def nulls(G, d_eff, r):
         H = nx.Graph(G.edges()); H.add_nodes_from(G)
         nx.double_edge_swap(H, nswap=5 * m, max_tries=100 * m, seed=int(r.integers(1 << 31)))
         out["configuration"].append(H)
-        out["geometric"].append(geometric_graph(n, d_eff, nx.density(G), r))
+        out["geometric"].append(geometric_graph(n, d_eff, nx.density(G), r, n_samples))
     keys = ["cv_k", "k_max_over_mean", "clustering", "path_length", "assortativity", "Q"]
     res = {}
     for name, Gs in out.items():
@@ -185,12 +192,17 @@ for name, params in nets.items():
     r["decades_spanned"] = float(np.log10(k.max() / max(k[k > 0].min(), 1)))
     r["d_eff_participation_ratio"] = d_eff
     r["ck_slope"] = ck_slope(G)
-    kmin, alpha, D = pl_best(k)
-    r["power_law"] = dict(k_min=kmin, alpha=alpha, KS=D, n_tail=int((k >= kmin).sum()),
-                          p_gof=pl_pvalue(k, kmin, alpha, D, a.n_boot, rng),
-                          k_max_expected_if_power_law=float(kmin * r["N"] ** (1 / (alpha - 1))),
-                          **tail_tests(k, kmin, alpha))
-    r["nulls"], refs = nulls(G, max(2, round(d_eff)), rng)
+    best = pl_best(k)
+    if best is None:   # fewer than MIN_TAIL nodes with k > 0: no meaningful power-law test
+        r["power_law"] = None
+    else:
+        kmin, alpha, D = best
+        p_gof, n_boot_valid = pl_pvalue(k, kmin, alpha, D, a.n_boot, rng)
+        r["power_law"] = dict(k_min=kmin, alpha=alpha, KS=D, n_tail=int((k >= kmin).sum()),
+                              p_gof=p_gof, n_boot_valid=n_boot_valid,
+                              k_max_expected_if_power_law=float(kmin * r["N"] ** (1 / (alpha - 1))),
+                              **tail_tests(k, kmin, alpha))
+    r["nulls"], refs = nulls(G, max(2, round(d_eff)), rng, len(Xte))
     er = r["nulls"]["ER"]; C_r, L_r = er["clustering"]["mean"], er["path_length"]["mean"]
     r["small_world_sigma"] = float((r["clustering"] / C_r) / (r["path_length"] / L_r))
     out[name] = r
