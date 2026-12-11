@@ -1,0 +1,130 @@
+{
+ "mlp_mnist_128-128_seed0": {
+  "pearson": {
+   "nodes": 256,
+   "edges": 3626,
+   "rho_strength_pagerank": 0.9867282082973909,
+   "rho_degree_pagerank": 0.9731609203210613,
+   "top20_overlap": 0.8823529411764706
+  },
+  "spearman": {
+   "nodes": 256,
+   "edges": 3299,
+   "rho_strength_pagerank": 0.9947849721939096,
+   "rho_degree_pagerank": 0.9880021572223672,
+   "top20_overlap": 0.9215686274509803
+  }
+ },
+ "mlp_mnist_128-128_seed1": {
+  "pearson": {
+   "nodes": 255,
+   "edges": 3933,
+   "rho_strength_pagerank": 0.9956569819027646,
+   "rho_degree_pagerank": 0.9865243987458183,
+   "top20_overlap": 0.9607843137254902
+  },
+  "spearman": {
+   "nodes": 255,
+   "edges": 3697,
+   "rho_strength_pagerank": 0.9947385923527214,
+   "rho_degree_pagerank": 0.988899747065117,
+   "top20_overlap": 0.8627450980392157
+  }
+ },
+ "mlp_mnist_128-128_seed2": {
+  "pearson": {
+   "nodes": 253,
+   "edges": 4281,
+   "rho_strength_pagerank": 0.9879622216055337,
+   "rho_degree_pagerank": 0.979547302840675,
+   "top20_overlap": 0.88
+  },
+  "spearman": {
+   "nodes": 253,
+   "edges": 3864,
+   "rho_strength_pagerank": 0.9939991900610937,
+   "rho_degree_pagerank": 0.9873496828771585,
+   "top20_overlap": 0.94
+  }
+ },
+ "mlp_digits_64-64_seed0": {
+  "pearson": {
+   "nodes": 117,
+   "edges": 1641,
+   "rho_strength_pagerank": 0.9968828677616592,
+   "rho_degree_pagerank": 0.9596681569589202,
+   "top20_overlap": 0.9565217391304348
+  },
+  "spearman": {
+   "nodes": 117,
+   "edges": 1627,
+   "rho_strength_pagerank": 0.994252787435559,
+   "rho_degree_pagerank": 0.9587939793078653,
+   "top20_overlap": 0.9130434782608695
+  }
+ },
+ "cnn_mnist_seed0_hidden_only": {
+  "pearson": {
+   "nodes": 209,
+   "edges": 2450,
+   "rho_strength_pagerank": 0.9719528130003496,
+   "rho_degree_pagerank": 0.9363240046559849,
+   "top20_overlap": 0.8292682926829268
+  },
+  "spearman": {
+   "nodes": 209,
+   "edges": 2509,
+   "rho_strength_pagerank": 0.9624214539240173,
+   "rho_degree_pagerank": 0.9314470166474262,
+   "top20_overlap": 0.8536585365853658
+  }
+ },
+ "cnn_mnist_seed0_with_outputs": {
+  "pearson": {
+   "nodes": 219,
+   "edges": 2677,
+   "rho_strength_pagerank": 0.9697873011375323,
+   "rho_degree_pagerank": 0.9266576889877626,
+   "top20_overlap": 0.8837209302325582
+  },
+  "spearman": {
+   "nodes": 219,
+   "edges": 2701,
+   "rho_strength_pagerank": 0.9641697421190344,
+   "rho_degree_pagerank": 0.932817543249662,
+   "top20_overlap": 0.8372093023255814
+  }
+ },
+ "cnn_fashion_seed0_hidden_only": {
+  "pearson": {
+   "nodes": 212,
+   "edges": 3044,
+   "rho_strength_pagerank": 0.975035364153156,
+   "rho_degree_pagerank": 0.9556344589604764,
+   "top20_overlap": 0.8333333333333334
+  },
+  "spearman": {
+   "nodes": 212,
+   "edges": 2876,
+   "rho_strength_pagerank": 0.9873263210934055,
+   "rho_degree_pagerank": 0.9799207463613023,
+   "top20_overlap": 0.9285714285714286
+  }
+ },
+ "cnn_fashion_seed0_with_outputs": {
+  "pearson": {
+   "nodes": 222,
+   "edges": 3222,
+   "rho_strength_pagerank": 0.9697384860248363,
+   "rho_degree_pagerank": 0.9499705172140278,
+   "top20_overlap": 0.8636363636363636
+  },
+  "spearman": {
+   "nodes": 222,
+   "edges": 3022,
+   "rho_strength_pagerank": 0.9857008476923625,
+   "rho_degree_pagerank": 0.9720684580976403,
+   "top20_overlap": 0.9545454545454546
+  }
+ }
+}
