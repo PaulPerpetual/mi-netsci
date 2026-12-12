@@ -1,0 +1,3 @@
+9 trained {"r_vs_rho": 0.9670080204973202, "edge_jaccard": 0.7090425531914893, "partition_nmi": 0.5932303802335127, "share_exact_zero": 0.4332503937007874} {'pearson': (0.461, 0.433), 'spearman': (0.436, 0.32)}
+9 untrained {"r_vs_rho": 0.9749280088409064, "edge_jaccard": 0.7638476087543907, "partition_nmi": 0.6478639757410024, "share_exact_zero": 0.51346328125} {'pearson': (0.344, 0.275), 'spearman': (0.347, 0.284)}
+saved /Users/paulschroder/Library/Mobile Documents/com~apple~CloudDocs/UZH MA B&F/HS 2026/Network Science/Final Project/Neural Networks - Mechanistic Interpretability of Neural Networks/mi-netsci/results_mnist_seeds/per_seed/seed9/spearman_check.json

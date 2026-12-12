@@ -1,0 +1,3 @@
+0 adam {'acc': 0.981, 'Q': 0.486, 'NMI': 0.584, 'clustering': 0.486, 'd_eff': 19.347} epochs 43
+0 sgd {'acc': 0.98, 'Q': 0.442, 'NMI': 0.426, 'clustering': 0.448, 'd_eff': 16.843} epochs 77
+saved /Users/paulschroder/Library/Mobile Documents/com~apple~CloudDocs/UZH MA B&F/HS 2026/Network Science/Final Project/Neural Networks - Mechanistic Interpretability of Neural Networks/mi-netsci/results_mnist_seeds/per_seed/seed0/optimizer_check.json

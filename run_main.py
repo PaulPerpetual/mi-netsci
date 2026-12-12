@@ -1,5 +1,6 @@
 """Main study: H1 (modularity vs null), H2 (communities vs classes, NMI),
-H3 (centrality-based ablation vs random), plus threshold sensitivity.
+H3 (centrality-based ablation vs random), plus threshold sensitivity and
+Horta et al.-style iterative pruning (highest vs lowest centrality first).
 
     python run_main.py --data digits        # quick, offline
     python run_main.py --data mnist --hidden 128 128
@@ -21,6 +22,8 @@ p.add_argument("--hidden", type=int, nargs="+", default=[64, 64])
 p.add_argument("--tau", type=float, default=0.3)
 p.add_argument("--density", type=float, default=0.1, help="density for the trained-vs-untrained comparison")
 p.add_argument("--seed", type=int, default=0)
+p.add_argument("--prune-max", type=float, default=0.3,
+               help="largest share of graph neurons removed in the iterative pruning curves")
 a = p.parse_args()
 os.makedirs("results/figures", exist_ok=True)
 out = {"data": a.data, "hidden": a.hidden, "tau": a.tau}
@@ -98,6 +101,48 @@ for k, c in enumerate([c for c in sorted(comms_tr, key=len, reverse=True) if len
                          max_drop=max(drop), random_max_drop_mean=float(rnd.max(1).mean())))
 out["community_ablation"] = per_comm
 
+
+# ------------------------------- iterative pruning (Horta et al., 2021)
+def centrality_pruning(G, params, X, y, measure, lowest_first=False, max_frac=0.3):
+    """Pruning as in Horta et al. (2021, Table 5): compute the centrality on
+    the co-activation graph, remove the most (or least) central neuron from
+    the DNN *and* from the graph, recompute the centrality on what is left,
+    and repeat, recording test accuracy after every removal.
+
+    Unlike H3 above (one fixed ranking), the ranking is recomputed after
+    each removal. measure: "strength" (weighted degree, their D(n_i) =
+    sum_j A_ij) or "pagerank" (weighted, damping 0.85). Ties go to the
+    lower neuron index. Returns (fraction of graph neurons removed, accuracy).
+    """
+    H = G.copy()
+    n = G.number_of_nodes()
+    sign = 1 if lowest_first else -1
+    removed, acc = [], [accuracy(params, X, y)]
+    for _ in range(int(max_frac * n)):
+        if measure == "strength":
+            score = dict(H.degree(weight="weight"))
+        elif measure == "pagerank":
+            score = nx.pagerank(H, weight="weight")
+        else:
+            raise ValueError(measure)
+        v = min(score, key=lambda u: (sign * score[u], u))
+        H.remove_node(v)
+        removed.append(v)
+        acc.append(accuracy(params, X, y, removed))
+    return np.arange(len(acc)) / n, np.array(acc)
+
+
+pruning = {}
+for measure in ["strength", "pagerank"]:
+    for direction, low in [("higher first", False), ("lower first", True)]:
+        f, acc = centrality_pruning(G_tr, trained, Xte, yte, measure, low, a.prune_max)
+        pruning[f"{measure}, {direction}"] = acc.tolist()
+# random-order baseline on the same grid (mean of 10 orders)
+rand_prune = np.array([[accuracy(trained, Xte, yte, order[:k]) for k in range(len(f))]
+                       for order in (rng.permutation(nodes) for _ in range(10))])
+pruning["random (mean of 10)"] = rand_prune.mean(0).tolist()
+out["pruning"] = {"fractions": f.tolist(), **pruning}
+
 json.dump(out, open(f"results/main_{a.data}.json", "w"), indent=1)
 
 # ------------------------------------------------------------ figures
@@ -109,6 +154,22 @@ ax.set_xlabel("% of neurons ablated"); ax.set_ylabel("test accuracy (%)")
 ax.set_title("H3: ablation by centrality vs random"); ax.legend(frameon=False, fontsize=8)
 ax.spines[["top", "right"]].set_visible(False); fig.tight_layout()
 fig.savefig(f"results/figures/ablation_{a.data}.png", dpi=200)
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
+for ax, measure, title in zip(axes, ["strength", "pagerank"],
+                              ["Pruning by strength (weighted degree)", "Pruning by PageRank"]):
+    ax.plot(f * 100, np.array(pruning[f"{measure}, higher first"]) * 100, lw=1.8, color="#257de0",
+            label="highest centrality first")
+    ax.plot(f * 100, np.array(pruning[f"{measure}, lower first"]) * 100, lw=1.8, color="#f47230",
+            label="lowest centrality first")
+    ax.plot(f * 100, rand_prune.mean(0) * 100, lw=1.4, ls="--", color="grey", label="random order (mean of 10)")
+    ax.set_title(title, fontsize=10); ax.set_xlabel("% of graph neurons removed")
+    ax.grid(axis="y", color="#e6e6e6", lw=0.8); ax.spines[["top", "right"]].set_visible(False)
+axes[0].set_ylabel("test accuracy (%)"); axes[0].set_ylim(0, 100)
+axes[1].legend(frameon=False, fontsize=8, loc="lower left")
+fig.suptitle("Test accuracy as neurons are removed one at a time, centrality recomputed after each removal",
+             fontsize=10)
+fig.tight_layout(); fig.savefig(f"results/figures/pruning_{a.data}.png", dpi=200)
 
 M = np.array([r["acc_drop_per_digit"] for r in per_comm]) * 100
 fig, ax = plt.subplots(figsize=(5.5, 0.45 * len(M) + 1.2))

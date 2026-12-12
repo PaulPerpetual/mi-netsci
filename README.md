@@ -25,14 +25,17 @@ python run_main.py --data digits          # ~5 s, offline (sklearn 8x8 digits)
 python run_backdoor.py --data digits
 python run_main.py --data mnist --hidden 128 128      # MNIST via OpenML (downloads once)
 python run_backdoor.py --data mnist --hidden 128 128
+python run_degree_check.py --data digits  # is the graph scale-free? what is it instead?
+python run_degree_check.py --data mnist --hidden 128 128
 ```
 Results go to `results/*.json`, figures to `results/figures/`.
 
 ## Code
 - `src/model.py` — data (digits / MNIST), backdoor trigger and poisoning, MLP training (scikit-learn), numpy forward pass with neuron ablation
-- `src/graphs.py` — co-activation graph, Louvain communities, degree-preserving null model, preferred class + NMI with shuffle baseline, centrality rankings
+- `src/graphs.py` — co-activation graph (Pearson by default, `method="spearman"` optional), Louvain communities, degree-preserving null model, preferred class + NMI with shuffle baseline, centrality rankings
 - `run_main.py` — H1–H3, threshold sensitivity, per-community ablation
 - `run_backdoor.py` — H4–H5
+- `run_degree_check.py` — degree distribution and network type: power-law test (Clauset et al. 2009, tail ≥ 50 nodes), comparison with Erdős–Rényi, configuration-model, random-geometric and Barabási–Albert graphs of the same size; `results/degree_<data>.json`, `results/figures/degree_<data>.png`
 
 ## Preliminary results (sklearn digits, 8x8, MLP 64-64, seed 0)
 These are a first run on the small offline dataset; MNIST and multiple seeds are next.

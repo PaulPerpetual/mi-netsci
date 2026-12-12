@@ -61,3 +61,6 @@ Data note: OpenML was not reachable from the run environment, so MNIST was loade
 - `figures/`: `h1_h2_modularity_nmi_mnist.png`, `h2_community_ablation_mnist.png`, `h3_ablation_mnist.png`, `h5_backdoor_ablation_mnist.png` (original k ≤ 20), `h5_backdoor_ablation_extended_mnist.png`, `h5_trigger_community_mnist.png`
 - `per_seed/seedN/`: raw `main_mnist.json`, `backdoor_mnist.json`, `backdoor_ext.json`
 - `code/`: `runall.sh`, `aggregate.py`, `backdoor_ext.py`, loader patch
+- Degree check / network type (10 Dec 2026): `code/run_degree_seeds.sh`, `code/agg_degree.py` → `degree_summary_mnist.json`, `figures/degree_summary_mnist.png`, `per_seed/seedN/degree_mnist.json`; write-up in `../docs/network-type.md`. Models retrained locally (MNIST from OpenML), so per-seed values differ slightly from `main_mnist.json`; means agree.
+- Pearson vs Spearman check (10 Dec 2026): `code/spearman_check.py SEED` (per seed), `code/agg_spearman.py` → `spearman_summary_mnist.json`, `figures/spearman_check_mnist.png`, `per_seed/seedN/spearman_check.json`. Notes in `../docs/method-notes.md` (Horta et al., item 9).
+- Adam vs SGD check (10 Dec 2026, seeds 0–2): `code/optimizer_check.py SEED`, `code/agg_optimizer.py` → `optimizer_summary_mnist.json`, `per_seed/seedN/optimizer_check.json`. Notes in `../docs/method-notes.md` (Horta et al., item 12).

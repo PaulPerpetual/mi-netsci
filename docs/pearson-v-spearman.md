@@ -1,0 +1,9 @@
+# Robustness Checks: Pearson vs. Spearman
+
+**Pearson vs Spearman, tested** (MNIST 128-128, seeds 0–9, density 10 %, mean ± SD; `results_mnist_seeds/code/spearman_check.py`, summary in `results_mnist_seeds/spearman_summary_mnist.json`, figure `results_mnist_seeds/figures/spearman_check_mnist.png`):
+        - *The correlations barely differ* ($r$ vs $\rho$ over all neuron pairs: 0.965 ± 0.004 trained, 0.977 ± 0.001 untrained), *but the graphs do:* only 69 ± 2 % of edges are shared (trained), and the Louvain partitions agree only moderately (NMI 0.56 ± 0.06). About 46 % of activations are exactly 0 (ReLU), all tied in the ranks.
+        - *H1 holds with both.* Q trained/untrained: Pearson 0.47 / 0.33, Spearman 0.43 / 0.34. The rise with training is smaller under Spearman (+0.09 ± 0.03 vs +0.14 ± 0.04) but positive in 10/10 seeds with both.
+        - *H2 (NMI) is weaker under Spearman.* NMI of the trained network: 0.53 ± 0.06 (Pearson) vs 0.38 ± 0.05 (Spearman), higher with Pearson in 10/10 seeds. It is still 6.5× chance with Spearman (9× with Pearson). The training effect on NMI shrinks from +0.18 ± 0.06 (10/10 seeds) to +0.07 ± 0.05 (9/10 seeds). So "class structure is mostly learned" depends partly on the choice of Pearson.
+        - *H2 (removing one module, mean ablation) is weak with both and weaker with Spearman:* overall drop 6.5 vs 3.8 pp random (Pearson; 43 % of modules above the random 95th percentile) vs 6.2 vs 4.1 pp (Spearman; 21 %).
+        - *H3 confound unchanged:* co-activation strength tracks mean activation equally under both (Spearman ρ 0.68 vs 0.69).
+        - Possible reason for the NMI gap: "preferred digit" is defined by mean activation, a magnitude, which Pearson uses and Spearman discards. *Report:* keep Pearson as the main measure (magnitudes are what the next layer sums), and give Spearman as a robustness check: H1 is robust, H2 is weaker.
